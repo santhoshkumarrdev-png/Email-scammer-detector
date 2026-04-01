@@ -1,0 +1,178 @@
+{
+  "patterns": {
+    "money_requests": {
+      "keywords": [
+        "send money", "wire transfer", "western union", "money gram",
+        "gift card", "bitcoin", "cryptocurrency", "processing fee",
+        "registration fee", "background check", "application fee",
+        "security deposit", "activation fee", "pay now", "make payment",
+        "transfer funds", "deposit", "cash app", "venmo", "paypal", "zelle"
+      ],
+      "weight": 25,
+      "category": "💰 Money Request",
+      "icon": "💸",
+      "color": "#ef4444",
+      "description": "Requests for money or upfront payments"
+    },
+    
+    "urgency": {
+      "keywords": [
+        "urgent", "immediately", "right now", "act now", "don't wait",
+        "limited time", "expires today", "last chance", "final notice",
+        "deadline", "asap", "hurry", "warning", "alert", "critical",
+        "emergency", "time sensitive", "act fast"
+      ],
+      "weight": 15,
+      "category": "⏰ Urgency",
+      "icon": "⚠️",
+      "color": "#f59e0b",
+      "description": "Urgency tactics - scammers create false deadlines"
+    },
+    
+    "too_good": {
+      "keywords": [
+        "you won", "congratulations", "winner", "prize", "lottery",
+        "million dollars", "cash prize", "jackpot", "free money",
+        "make money fast", "get rich quick", "easy money",
+        "passive income", "guaranteed", "secret method", 
+        "exclusive offer", "once in a lifetime", "amazing opportunity"
+      ],
+      "weight": 20,
+      "category": "🎰 Too Good To Be True",
+      "icon": "🎯",
+      "color": "#f97316",
+      "description": "Offers that seem too good to be true"
+    },
+    
+    "personal_info": {
+      "keywords": [
+        "social security", "ssn", "bank account", "credit card",
+        "debit card", "routing number", "account number", "password",
+        "pin number", "mother's maiden name", "date of birth",
+        "driver's license", "passport number", "tax id",
+        "verify identity", "confirm identity", "update information"
+      ],
+      "weight": 20,
+      "category": "🔐 Personal Info",
+      "icon": "🆔",
+      "color": "#8b5cf6",
+      "description": "Requests for personal information"
+    },
+    
+    "threats": {
+      "keywords": [
+        "legal action", "lawsuit", "court", "arrest", "warrant",
+        "police", "fbi", "irs", "government", "suspend account",
+        "terminate account", "lock account", "seize assets",
+        "freeze account", "criminal charges", "investigation"
+      ],
+      "weight": 20,
+      "category": "⚖️ Threats",
+      "icon": "⚠️",
+      "color": "#dc2626",
+      "description": "Threatening language - designed to scare you"
+    },
+    
+    "impersonation": {
+      "keywords": [
+        "microsoft", "apple", "google", "amazon", "facebook",
+        "netflix", "paypal", "fedex", "ups", "usps", "irs",
+        "bank of america", "chase", "wells fargo", "visa",
+        "mastercard", "amazon prime", "apple support"
+      ],
+      "weight": 15,
+      "category": "🏢 Brand Impersonation",
+      "icon": "🎭",
+      "color": "#3b82f6",
+      "description": "Fake company names - impersonating trusted brands"
+    },
+    
+    "romance": {
+      "keywords": [
+        "my love", "sweetheart", "darling", "soulmate", "true love",
+        "foreign friend", "military", "deployed", "soldier",
+        "doctor", "engineer", "oil rig", "ship captain",
+        "prince", "queen", "royal family", "meet in person",
+        "visit you", "travel to see you"
+      ],
+      "weight": 15,
+      "category": "💔 Romance Scam",
+      "icon": "💕",
+      "color": "#ec4899",
+      "description": "Romance language - building fake relationships"
+    },
+    
+    "inheritance": {
+      "keywords": [
+        "inheritance", "next of kin", "unclaimed money",
+        "abandoned funds", "estate claim", "will claim",
+        "nigerian prince", "foreign dignitary", "diplomat",
+        "ambassador", "government official", "contractor",
+        "overpayment", "excess funds", "fund transfer"
+      ],
+      "weight": 20,
+      "category": "👑 Inheritance Scam",
+      "icon": "👑",
+      "color": "#d97706",
+      "description": "Inheritance/Prince scams - classic 419 fraud"
+    },
+    
+    "tech_support": {
+      "keywords": [
+        "virus detected", "malware found", "security breach",
+        "hacked", "compromised", "unauthorized access",
+        "remote access", "remote support", "tech support",
+        "help desk", "windows support", "mac support",
+        "antivirus", "computer infected", "security alert"
+      ],
+      "weight": 15,
+      "category": "🔧 Tech Support",
+      "icon": "💻",
+      "color": "#6b7280",
+      "description": "Fake tech alerts - scammers want remote access"
+    },
+    
+    "job_scams": {
+      "keywords": [
+        "work from home", "data entry", "envelope stuffing",
+        "mystery shopper", "secret shopper", "product tester",
+        "paid surveys", "online jobs", "extra income",
+        "be your own boss", "hiring immediately", "urgent hiring",
+        "immediate start", "no interview", "guaranteed job",
+        "job offer", "earn from home"
+      ],
+      "weight": 15,
+      "category": "💼 Job Scam",
+      "icon": "📋",
+      "color": "#10b981",
+      "description": "Fake job offers - often require upfront payment"
+    },
+    
+    "phishing": {
+      "keywords": [
+        "verify account", "confirm account", "update account",
+        "reactivate", "restore account", "unusual login",
+        "security check", "verification required", 
+        "click here", "login now", "sign in here"
+      ],
+      "weight": 20,
+      "category": "🎣 Phishing",
+      "icon": "📧",
+      "color": "#6366f1",
+      "description": "Phishing attempts - fake login pages"
+    }
+  },
+  
+  "safety_tips": [
+    "Never send money to strangers online",
+    "Don't click suspicious links",
+    "Verify company websites independently",
+    "Never share personal information",
+    "Be wary of urgent requests",
+    "If it's too good to be true, it probably is",
+    "Use strong unique passwords",
+    "Enable two-factor authentication",
+    "Check for poor grammar and spelling",
+    "Verify sender's email address carefully"
+  ]
+}

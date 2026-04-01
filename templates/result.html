@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analysis Results - AI Scam Detector</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .risk-badge {
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .low { background: #2ecc71; }
+        .medium { background: #f39c12; }
+        .high { background: #e74c3c; }
+
+        .progress-ring {
+            margin: 20px auto;
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .glass-card {
+            background: rgba(255,255,255,0.08);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .highlighted-box {
+            background: rgba(0,0,0,0.4);
+            padding: 15px;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            background: #ff4757;
+            padding: 2px 6px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .pattern-card {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-left: 5px solid red;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        .word-tag {
+            display: inline-block;
+            background: #e67e22;
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #7f8c8d;
+            color: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            color: black;
+            padding: 25px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="navbar">
+        <div class="brand">🛡️ AI Scam Detector</div>
+        <a href="/" class="btn btn-secondary">New Analysis</a>
+    </div>
+
+    <!-- Risk Badge -->
+    <div class="risk-badge {{ results.risk_color }}">
+        {{ results.risk_level }} RISK — {{ results.risk_score }}%
+    </div>
+
+    <!-- Progress Ring -->
+    <svg class="progress-ring" width="150" height="150">
+        <circle class="progress-ring-circle"
+                stroke="white"
+                stroke-width="8"
+                fill="transparent"
+                r="66"
+                cx="75"
+                cy="75"/>
+    </svg>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h2>{{ results.statistics.total_patterns }}</h2>
+            <p>Scam Patterns</p>
+        </div>
+        <div class="stat-card">
+            <h2>{{ results.statistics.unique_keywords }}</h2>
+            <p>Suspicious Words</p>
+        </div>
+        <div class="stat-card">
+            <h2>{{ results.statistics.sentence_count }}</h2>
+            <p>Sentences</p>
+        </div>
+        <div class="stat-card">
+            <h2>{{ results.statistics.caps_percentage }}%</h2>
+            <p>Capital Letters</p>
+        </div>
+    </div>
+
+    <!-- Highlighted Text -->
+    <div class="glass-card">
+        <h3>🔍 Analyzed Text</h3>
+        <div class="highlighted-box">
+            {% if results.highlighted_html %}
+                {{ results.highlighted_html|safe }}
+            {% else %}
+                {{ results.original_text }}
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Patterns -->
+    {% if results.detected_patterns %}
+    <div class="glass-card">
+        <h3>🚨 Detected Scam Patterns</h3>
+        {% for pattern in results.detected_patterns %}
+        <div class="pattern-card">
+            <strong>{{ pattern.category }}</strong><br>
+            {{ pattern.description }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Suspicious Words -->
+    {% if results.suspicious_words %}
+    <div class="glass-card">
+        <h3>☁ Suspicious Words</h3>
+        {% for word in results.suspicious_words %}
+        <span class="word-tag">{{ word }}</span>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Recommendations -->
+    <div class="glass-card">
+        <h3>🛡 Safety Recommendations</h3>
+        <ul>
+            {% for rec in results.recommendations %}
+            <li>{{ rec }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <footer>
+        © 2024 AI Scam Detector | Completed at {{ results.timestamp if results.timestamp else "now" }}
+    </footer>
+
+</div>
+
+<!-- Modal -->
+<div class="modal" id="wordModal">
+    <div class="modal-content">
+        <h3>⚠ Suspicious Word</h3>
+        <p id="modalWord"></p>
+        <button class="btn btn-primary" onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+
+
+</body>
+</html>

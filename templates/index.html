@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Scam Detector - Upload Images & Text</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <span class="brand-icon">🛡️</span>
+                <span class="brand-text">AI Scam Detector</span>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link active">Home</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#features" class="nav-link">Features</a>
+            </div>
+            <button class="theme-toggle" id="themeToggle">🌙</button>
+        </nav>
+
+        <!-- Header -->
+        <div class="header-section">
+            <h1 class="title">AI Fake Job Offer & Scam Detector</h1>
+            <p class="subtitle">Upload screenshots or paste text to instantly detect scams, phishing, and fraud</p>
+        </div>
+
+        <!-- Main Upload Card -->
+        <div class="glass-card upload-section">
+            <!-- Error Display -->
+            {% if error %}
+            <div class="alert-error" style="background: rgba(245, 101, 101, 0.2); border: 2px solid var(--danger); padding: var(--spacing-sm); border-radius: var(--radius-md); margin-bottom: var(--spacing-md); display: flex; align-items: center; gap: var(--spacing-sm);">
+                <span style="font-size: 1.5rem;">⚠️</span>
+                <span>{{ error }}</span>
+            </div>
+            {% endif %}
+
+            <!-- Upload Options -->
+            <div class="upload-container">
+                <!-- Image Upload -->
+                <form id="uploadForm" action="/analyze" method="POST" enctype="multipart/form-data">
+                    <div class="upload-box" id="uploadBox">
+                        <input type="file" id="imageInput" name="image_input" accept="image/*" style="display: none;">
+                        <div class="upload-icon">📸</div>
+                        <div class="upload-title">Upload Screenshot</div>
+                        <div class="upload-hint">Click or drag & drop</div>
+                        <div class="upload-hint">PNG, JPG, JPEG (Max 16MB)</div>
+                        
+                        <!-- File Info -->
+                        <div class="file-info" id="fileInfo">
+                            <div style="margin-bottom: var(--spacing-xs);">
+                                <strong>📄 <span id="fileName"></span></strong>
+                            </div>
+                            <div style="font-size: 0.9rem;">
+                                Size: <span id="fileSize"></span>
+                            </div>
+                            <img id="imagePreview" class="preview-image" style="display: none;">
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Text Input -->
+                <div class="glass-card" style="padding: var(--spacing-md);">
+                    <form action="/analyze" method="POST">
+                        <div style="margin-bottom: var(--spacing-md);">
+                            <label style="display: block; margin-bottom: var(--spacing-sm); font-weight: 600;">
+                                <span style="font-size: 1.2rem;">📝</span> Or Paste Text Here
+                            </label>
+                            <textarea 
+                                id="textInput"
+                                name="text_input" 
+                                class="text-input-area" 
+                                placeholder="Paste suspicious email, SMS, or message here..."
+                                rows="6"
+                                maxlength="500"
+                            >{{ request.form.get('text_input', '') }}</textarea>
+                            <div style="display: flex; justify-content: space-between; margin-top: var(--spacing-xs); color: var(--text-secondary);">
+                                <span>Characters: <span id="charCount">0</span></span>
+                                <span>Min 10 characters recommended</span>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block" id="analyzeTextBtn" disabled>
+                            <span class="btn-icon">🔍</span>
+                            Analyze Text
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Examples -->
+        <div class="glass-card" style="margin-top: var(--spacing-md);">
+            <h3 style="text-align: center; margin-bottom: var(--spacing-md);">📋 Try These Examples</h3>
+            <div style="display: flex; gap: var(--spacing-sm); flex-wrap: wrap; justify-content: center;">
+                <button class="btn btn-secondary" onclick="fillExample('phishing')">
+                    📧 Phishing Email
+                </button>
+                <button class="btn btn-secondary" onclick="fillExample('lottery')">
+                    💰 Lottery Scam
+                </button>
+                <button class="btn btn-secondary" onclick="fillExample('romance')">
+                    💔 Romance Scam
+                </button>
+                <button class="btn btn-secondary" onclick="fillExample('job')">
+                    💼 Fake Job
+                </button>
+            </div>
+        </div>
+
+        <!-- Features Grid -->
+        <div id="features" class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>AI Detection</h3>
+                <p>Advanced pattern recognition identifies 50+ scam types</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📸</div>
+                <h3>Image OCR</h3>
+                <p>Extract and analyze text from screenshots</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Visual Highlighting</h3>
+                <p>Suspicious words highlighted in red</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Instant Results</h3>
+                <p>Get analysis in milliseconds</p>
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <div id="how-it-works" class="glass-card" style="margin-top: var(--spacing-lg);">
+            <h2 style="text-align: center; margin-bottom: var(--spacing-lg);">🚀 How It Works</h2>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-md); text-align: center;">
+                <div>
+                    <div style="font-size: 3rem; margin-bottom: var(--spacing-sm);">1️⃣</div>
+                    <h3>Upload</h3>
+                    <p>Upload screenshot or paste text</p>
+                </div>
+                <div>
+                    <div style="font-size: 3rem; margin-bottom: var(--spacing-sm);">2️⃣</div>
+                    <h3>Analyze</h3>
+                    <p>AI scans for scam patterns</p>
+                </div>
+                <div>
+                    <div style="font-size: 3rem; margin-bottom: var(--spacing-sm);">3️⃣</div>
+                    <h3>Review</h3>
+                    <p>See highlighted risks and recommendations</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 AI Scam Detector | Protect yourself from online fraud</p>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="wordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⚠️ Suspicious Word Detected</h3>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div style="text-align: center; padding: var(--spacing-md);">
+                <div style="font-size: 2rem; margin-bottom: var(--spacing-sm);" id="modalWord">""</div>
+                <div style="color: var(--text-secondary);" id="modalInfo"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        function fillExample(type) {
+            const examples = {
+                phishing: "URGENT: Your PayPal account has been limited. Click here to verify your information immediately.",
+                lottery: "CONGRATULATIONS! You've won $1,000,000! Send $100 processing fee to claim your prize.",
+                romance: "Hello my love, I am a US soldier in Syria. I need $1000 for emergency leave to visit you.",
+                job: "Work from home! Earn $5000/week! No experience needed. Just pay $50 for training materials."
+            };
+            
+            document.getElementById('textInput').value = examples[type];
+            document.getElementById('charCount').textContent = examples[type].length;
+            document.getElementById('analyzeTextBtn').disabled = false;
+        }
+    </script>
+</body>
+</html>
